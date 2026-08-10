@@ -1,6 +1,6 @@
 cask "klef" do
-  version "0.4.1"
-  sha256 "fccd5a0910e6b620afd04293248cdf80239b84420865747ed56aa97dbec1d41b"
+  version "0.4.4"
+  sha256 "ae70839a84257d6508badcf4e87e5cb62d9a0396838eb3d1e24b58bbb8450736"
 
   url "https://github.com/slewinus/klef/releases/download/v#{version}/klef-gui-v#{version}-aarch64-apple-darwin.dmg"
   name "klef"
