@@ -1,6 +1,6 @@
 cask "klef" do
   version "0.4.4"
-  sha256 "ae70839a84257d6508badcf4e87e5cb62d9a0396838eb3d1e24b58bbb8450736"
+  sha256 "8b378f05b8e6046e2ebe3f515335df8af1d0315bea036021a2b44d40272185d8"
 
   url "https://github.com/slewinus/klef/releases/download/v#{version}/klef-gui-v#{version}-aarch64-apple-darwin.dmg"
   name "klef"
@@ -22,23 +22,13 @@ cask "klef" do
   # on $PATH. Path inside the bundle: Resources/cli-bundle/klef.
   binary "#{appdir}/klef.app/Contents/Resources/cli-bundle/klef"
 
-  # The DMG is not yet code-signed with a Developer ID (tracked in
-  # https://github.com/slewinus/klef/issues/123). Until that ships, macOS
-  # Gatekeeper will quarantine the .app and refuse to launch it. Workaround:
-  # `xattr -dr com.apple.quarantine /Applications/klef.app`
+  # Signed with a Developer ID and notarized by Apple since 0.4.4, so no
+  # quarantine workaround is needed:
+  #   spctl -a -vv /Applications/klef.app
+  #   → accepted, source=Notarized Developer ID
   caveats <<~EOS
-    klef is not yet codesigned with an Apple Developer ID.
-
-    On first launch, macOS may say the app is "damaged" or refuse to open it.
-    Clear the quarantine flag once and you're done:
-
-      xattr -dr com.apple.quarantine /Applications/klef.app
-
-    Then launch the GUI from Spotlight or `/Applications/klef.app` (icon
-    appears in the menu bar, top-right). The CLI is on $PATH as `klef`.
-
-    Tracking signing/notarization in:
-      https://github.com/slewinus/klef/issues/123
+    The menu bar icon appears at the top right; the popover also opens with
+    ⌘⇧K. The CLI is on $PATH as `klef`.
   EOS
 
   zap trash: [
