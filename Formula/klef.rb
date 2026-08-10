@@ -1,26 +1,26 @@
 class Klef < Formula
   desc "Local-first vault for API keys, backed by the OS keychain"
   homepage "https://github.com/slewinus/klef"
-  version "0.4.2"
+  version "0.4.3"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/slewinus/klef/releases/download/v#{version}/klef-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "2d8faf1bc4a9f10ac880c065fb4431dbce339e38d927b7ac7c4e83501aa08bd4"
+      sha256 "7dedf46f5e6132de936ea190e90db9feebbffbd29d0fc9ddd009cd562ff18b9f"
     else
       url "https://github.com/slewinus/klef/releases/download/v#{version}/klef-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "ed7bdedac38446ff89df2f11fececcf66a6bc190cfdc6b36375ff7656350afa4"
+      sha256 "800187ff4845cdb85816f368c344b0e14abe15e67b87ffc7220867a8b3e566a1"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/slewinus/klef/releases/download/v#{version}/klef-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "79a1350e0a08e39809dfafb87083c29b0fd3a01a40f688409e943be1a2a8773f"
+      sha256 "f92666f2eae1b666255599fc3f3f42e5d8a0c0183e1b979402d77442e76397fe"
     else
       url "https://github.com/slewinus/klef/releases/download/v#{version}/klef-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "59efa042239b2aebb6c3c34006d69440a78332ba48980bdad55f5a407eab7126"
+      sha256 "fc5341120c9b3f3b7ea3f65a004966adc1d4b1790364d44c2386754269283fba"
     end
   end
 
