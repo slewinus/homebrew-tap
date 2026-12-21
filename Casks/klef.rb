@@ -22,10 +22,17 @@ cask "klef" do
   # on $PATH. Path inside the bundle: Resources/cli-bundle/klef.
   binary "#{appdir}/klef.app/Contents/Resources/cli-bundle/klef"
 
-  # Signed with a Developer ID and notarized by Apple since 0.4.4, so no
-  # quarantine workaround is needed:
-  #   spctl -a -vv /Applications/klef.app
-  #   → accepted, source=Notarized Developer ID
+  # Signed with a Developer ID and notarized by Apple since 0.4.4: the .app
+  # passes Gatekeeper (spctl → accepted, source=Notarized Developer ID).
+  # The CLI, run directly from the quarantined bundle, does not: macOS says
+  # "klef est endommagé" (seen 2026-12-21 after a reinstall). Its signature
+  # verifies (codesign --verify --strict), so clear the quarantine flag the
+  # download put on the bundle.
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/klef.app"]
+  end
+
   caveats <<~EOS
     The menu bar icon appears at the top right; the popover also opens with
     ⌘⇧K. The CLI is on $PATH as `klef`.
